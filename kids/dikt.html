@@ -1,0 +1,258 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diktat-Vorleser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4E9D6; --paper:#FFFDF7; --ink:#2E2A22; --ink-soft:#7A7060;
+    --accent:#CE6F26; --accent-deep:#A8521A; --leaf:#6E8B3D; --maple:#C44A2E;
+    --rule:#BCD3E6; --ring:rgba(206,111,38,.35); --shadow:0 10px 30px rgba(70,50,20,.16);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1200px 500px at 110% -10%, #F7E2BE 0%, transparent 55%),
+      radial-gradient(900px 500px at -10% 110%, #EBD9BA 0%, transparent 50%), var(--bg);
+    color:var(--ink); font-family:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+    line-height:1.5; min-height:100vh; padding:28px 16px 60px;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{position:relative;text-align:center;margin-bottom:20px}
+  .eyebrow{font-family:"Baloo 2",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--accent-deep);margin-bottom:2px}
+  h1{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:2rem;line-height:1.1;margin:0}
+  h1 .sub{display:block;font-size:1.02rem;font-weight:600;color:var(--leaf);margin-top:4px}
+  .leaf{position:absolute;width:34px;height:34px;opacity:.9}
+  .leaf.l{left:6px;top:-6px;transform:rotate(-18deg)} .leaf.r{right:6px;top:2px;transform:rotate(22deg)}
+
+  .warn{display:none;background:#FBEAE6;border:1px solid #E9B6AA;color:#8c3a26;padding:12px 14px;border-radius:12px;font-size:.92rem;margin-bottom:16px}
+  .warn.on{display:block}
+
+  .editor{position:relative;margin-bottom:20px}
+  .editor-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}
+  .editor-head .lbl{font-family:"Baloo 2";font-weight:600;color:var(--accent-deep);font-size:1rem}
+  .editor-head .count{font-size:.86rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  textarea{
+    width:100%;min-height:230px;resize:vertical;display:block;
+    font-family:"Atkinson Hyperlegible",sans-serif;font-size:1.18rem;line-height:40px;color:var(--ink);
+    background:
+      linear-gradient(var(--paper),var(--paper)) padding-box,
+      repeating-linear-gradient(var(--paper) 0 39px, var(--rule) 39px 40px);
+    border:none;border-radius:16px;box-shadow:var(--shadow);
+    padding:18px 22px 18px 42px;
+  }
+  textarea:focus{outline:none;box-shadow:var(--shadow),0 0 0 4px var(--ring)}
+  .editor::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:var(--maple);opacity:.5;border-radius:2px;pointer-events:none}
+  .hint{font-size:.85rem;color:var(--ink-soft);margin:8px 4px 0}
+  .cover{
+    position:absolute;inset:0;border-radius:16px;display:none;align-items:center;justify-content:center;text-align:center;
+    color:var(--ink-soft);font-size:1.05rem;padding:24px 30px;
+    background:
+      linear-gradient(var(--paper),var(--paper)) padding-box,
+      repeating-linear-gradient(var(--paper) 0 39px, var(--rule) 39px 40px);
+    box-shadow:var(--shadow);
+  }
+  .cover.on{display:flex}
+  .hidden{display:none !important}
+
+  .status{display:none;background:#FFF7EA;border:1px solid #F0D9B2;border-radius:14px;padding:16px;text-align:center;margin-bottom:18px}
+  .status.on{display:block}
+  .status .step{font-family:"Baloo 2";font-weight:700;font-size:1.1rem;color:var(--accent-deep)}
+  .status .now{color:var(--ink);font-size:1rem;margin-top:4px;font-style:italic}
+  .status .sub{color:var(--ink-soft);font-size:.92rem;margin-top:2px}
+  .bar{height:8px;background:#F0E2C9;border-radius:99px;margin-top:12px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--leaf);border-radius:99px;transition:width .1s linear}
+
+  .controls{display:flex;flex-direction:column;gap:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  button{font-family:"Baloo 2",sans-serif;font-weight:600;border:none;border-radius:12px;cursor:pointer;padding:13px 18px;font-size:1rem;transition:transform .06s,filter .15s,background .15s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  button:active{transform:translateY(1px)}
+  button:focus-visible{outline:none;box-shadow:0 0 0 4px var(--ring)}
+  .btn-primary{background:var(--accent);color:#fff;flex:1;min-width:175px;font-size:1.06rem;padding:15px 18px}
+  .btn-primary:hover{filter:brightness(1.04)}
+  .btn-leaf{background:var(--leaf);color:#fff;flex:1;min-width:175px;font-size:1.06rem;padding:15px 18px}
+  .btn-leaf:hover{filter:brightness(1.05)}
+  .btn-soft{background:#F0E2C9;color:var(--ink)}
+  .btn-soft:hover{background:#E9D7B6}
+  .btn-soft[disabled]{opacity:.45;cursor:not-allowed}
+
+  .panel{background:rgba(255,253,247,.7);border:1px solid #E7D8BD;border-radius:14px;padding:16px}
+  .panel h2{font-family:"Baloo 2";font-size:.95rem;margin:0 0 6px;color:var(--accent-deep)}
+  .field{display:flex;align-items:center;gap:12px;margin:12px 0}
+  .field label{font-weight:700;min-width:118px;font-size:.95rem}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  select{flex:1;font-family:inherit;font-size:.95rem;padding:9px 10px;border-radius:10px;border:1px solid #D9C7A6;background:#fff;color:var(--ink)}
+  .val{font-variant-numeric:tabular-nums;color:var(--ink-soft);min-width:46px;text-align:right;font-weight:700}
+  footer{margin-top:24px;text-align:center;color:var(--ink-soft);font-size:.85rem;line-height:1.5}
+</style>
+
+<div class="wrap">
+  <header>
+    <svg class="leaf l" viewBox="0 0 24 24"><path d="M12 2C7 6 4 10 4 15a8 8 0 0016 0c0-5-3-9-8-13z" fill="#CE6F26"/><path d="M12 4v15M12 9l4-3M12 13l4-2M12 9L8 6M12 13l-4-2" stroke="#A8521A" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>
+    <svg class="leaf r" viewBox="0 0 24 24"><path d="M12 2C7 6 4 10 4 15a8 8 0 0016 0c0-5-3-9-8-13z" fill="#6E8B3D"/><path d="M12 4v15M12 9l4-3M12 13l4-2M12 9L8 6M12 13l-4-2" stroke="#52682c" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>
+    <div class="eyebrow">Diktat üben · Grundschule</div>
+    <h1>Diktat-Vorleser<span class="sub">Eigenen Text einsetzen und üben ✏️</span></h1>
+  </header>
+
+  <div class="warn" id="warn">Auf diesem Gerät ist gerade keine deutsche Vorlese-Stimme installiert. Du kannst trotzdem starten – such am besten in den Geräte-Einstellungen unter „Sprache/Vorlesen" eine deutsche Stimme aus, damit die Aussprache stimmt.</div>
+
+  <div class="editor">
+    <div class="editor-head">
+      <span class="lbl">✏️ Dein Diktat-Text</span>
+      <span class="count" id="count">0 Wörter</span>
+    </div>
+    <textarea id="textArea" spellcheck="false"></textarea>
+    <div class="cover" id="cover">Der Text ist versteckt.<br>Schreib mit – am Ende „Text aufdecken" und vergleichen.</div>
+  </div>
+  <div class="hint">Einfach hineinschreiben oder eigenen Text einfügen. Eine neue Zeile (Enter) macht einen neuen Vorlese-Abschnitt.</div>
+
+  <div class="status" id="status" style="margin-top:18px">
+    <div class="step" id="stepLabel">Abschnitt 1</div>
+    <div class="now" id="stepNow"></div>
+    <div class="sub" id="stepHint">Ich lese vor …</div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button class="btn-primary" id="readAll">▶︎ Ganzen Text vorlesen</button>
+      <button class="btn-leaf" id="startDikt">✍︎ Diktat Satz für Satz</button>
+    </div>
+    <div class="row">
+      <button class="btn-soft" id="repeatBtn" disabled>↺ Abschnitt wiederholen</button>
+      <button class="btn-soft" id="nextBtn" disabled>⏭ Weiter</button>
+      <button class="btn-soft" id="stopBtn" disabled>⏹ Anhalten</button>
+    </div>
+    <div class="row">
+      <button class="btn-soft" id="toggleText" style="flex:1">🙈 Text verstecken</button>
+    </div>
+    <div class="panel">
+      <h2>Einstellungen</h2>
+      <div class="field"><label for="rate">Tempo</label><input type="range" id="rate" min="0.6" max="1" step="0.05" value="0.85"><span class="val" id="rateVal">0.85×</span></div>
+      <div class="field"><label for="pause">Schreib-Pause</label><input type="range" id="pause" min="3" max="20" step="1" value="7"><span class="val" id="pauseVal">7 s</span></div>
+      <div class="field"><label for="voice">Stimme</label><select id="voice"></select></div>
+    </div>
+  </div>
+
+  <footer>Tipp: „Diktat Satz für Satz" starten, in der Pause mitschreiben, am Ende aufdecken und vergleichen. 🍂</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const DEFAULT_TEXT =
+"Endlich beginnt der Herbst. Die Blätter an den Bäumen färben sich bunt und fallen langsam zu Boden. "+
+"Am Morgen liegt oft dichter Nebel über den Feldern. Viele Tiere sammeln jetzt Vorräte für den langen Winter. "+
+"Das fleißige Eichhörnchen versteckt seine Nüsse unter der Erde. Wenn der Wind kräftig weht, fliegen die Drachen hoch am Himmel. "+
+"Die Kinder ziehen warme Jacken an und stapfen fröhlich durch die Pfützen. "+
+"Bald wird es draußen kälter, und wir freuen uns auf gemütliche Stunden zu Hause.";
+
+  const $=id=>document.getElementById(id);
+  const ta=$("textArea"), cover=$("cover"), count=$("count");
+  const status=$("status"), stepLabel=$("stepLabel"), stepNow=$("stepNow"), stepHint=$("stepHint"), bar=$("bar");
+  const readAll=$("readAll"), startDikt=$("startDikt"), repeatBtn=$("repeatBtn"), nextBtn=$("nextBtn"), stopBtn=$("stopBtn"), toggleText=$("toggleText");
+  const rate=$("rate"), rateVal=$("rateVal"), pause=$("pause"), pauseVal=$("pauseVal"), voiceSel=$("voice"), warn=$("warn");
+
+  ta.value=DEFAULT_TEXT;
+
+  function updateCount(){
+    const w=ta.value.trim().split(/\s+/).filter(Boolean).length;
+    count.textContent = w+(w===1?" Wort":" Wörter");
+  }
+  updateCount();
+  ta.addEventListener("input",updateCount);
+
+  // Split current text into sentences/segments: line breaks first, then . ! ? …
+  function getSegments(){
+    return ta.value.split(/\n+/).flatMap(line=>{
+      const parts=line.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g);
+      return parts?parts:[];
+    }).map(s=>s.trim()).filter(Boolean);
+  }
+
+  // --- Speech ---
+  const synth=window.speechSynthesis;
+  let voices=[], chosenVoice=null;
+  function loadVoices(){
+    voices=synth?synth.getVoices():[];
+    const de=voices.filter(v=>/^de/i.test(v.lang));
+    const list=de.length?de:voices;
+    voiceSel.innerHTML="";
+    list.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;voiceSel.appendChild(o);});
+    chosenVoice = de.length ? (de.find(v=>/google|deutschland|anna|petra|markus/i.test(v.name))||de[0]) : (list[0]||null);
+    if(chosenVoice) voiceSel.value=chosenVoice.name;
+    warn.classList.toggle("on",!de.length && voices.length>0);
+  }
+  if(synth){ loadVoices(); synth.onvoiceschanged=loadVoices; }
+  else { warn.textContent="Dein Browser kann leider nicht vorlesen. Probiere Chrome, Edge oder Safari."; warn.classList.add("on"); }
+  voiceSel.addEventListener("change",()=>{chosenVoice=voices.find(v=>v.name===voiceSel.value)||chosenVoice;});
+
+  rate.addEventListener("input",()=>rateVal.textContent=(+rate.value).toFixed(2)+"×");
+  pause.addEventListener("input",()=>pauseVal.textContent=pause.value+" s");
+
+  function makeUtter(t){const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=parseFloat(rate.value);u.pitch=1;if(chosenVoice)u.voice=chosenVoice;return u;}
+
+  // --- State ---
+  let mode="idle", segs=[], idx=0, pauseTimer=null, countdownTimer=null;
+  const isHidden=()=>cover.classList.contains("on");
+  function clearTimers(){if(pauseTimer){clearTimeout(pauseTimer);pauseTimer=null;}if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}}
+  function setDiktButtons(on){repeatBtn.disabled=!on;nextBtn.disabled=!on;stopBtn.disabled=!on;}
+
+  function stopEverything(){
+    clearTimers(); if(synth)synth.cancel();
+    mode="idle"; status.classList.remove("on"); setDiktButtons(false);
+    startDikt.textContent="✍︎ Diktat Satz für Satz"; bar.style.width="0%";
+  }
+
+  readAll.addEventListener("click",()=>{
+    stopEverything(); if(!synth)return;
+    const text=ta.value.trim(); if(!text)return;
+    mode="full";
+    const u=makeUtter(text);
+    u.onend=()=>{if(mode==="full")mode="idle";};
+    synth.speak(u);
+  });
+
+  startDikt.addEventListener("click",()=>{
+    if(mode==="dikt"){stopEverything();return;}
+    stopEverything(); if(!synth)return;
+    segs=getSegments(); if(!segs.length)return;
+    mode="dikt"; idx=0;
+    startDikt.textContent="⏹ Diktat beenden";
+    status.classList.add("on"); setDiktButtons(true);
+    speakCurrent();
+  });
+
+  function speakCurrent(){
+    if(mode!=="dikt")return; clearTimers();
+    stepLabel.textContent=`Abschnitt ${idx+1} von ${segs.length}`;
+    stepNow.textContent = isHidden()? "" : "»"+segs[idx]+"«";
+    stepHint.textContent="Ich lese vor … hör gut zu 👂"; bar.style.width="0%";
+    const u=makeUtter(segs[idx]);
+    u.onend=()=>{if(mode==="dikt")startPause();};
+    synth.speak(u);
+  }
+  function startPause(){
+    const total=parseInt(pause.value,10)*1000, start=Date.now();
+    stepHint.textContent="Jetzt schreiben ✍️ … gleich geht es weiter"; bar.style.width="0%";
+    countdownTimer=setInterval(()=>{const p=Math.min(1,(Date.now()-start)/total);bar.style.width=(p*100)+"%";if(p>=1){clearInterval(countdownTimer);countdownTimer=null;}},80);
+    pauseTimer=setTimeout(advance,total);
+  }
+  function advance(){
+    clearTimers();
+    if(idx<segs.length-1){idx++;speakCurrent();}
+    else{stepLabel.textContent="Fertig! 🎉";stepNow.textContent="";stepHint.textContent="Super gemacht. Deck den Text auf und vergleiche.";bar.style.width="100%";mode="idle";setDiktButtons(false);startDikt.textContent="✍︎ Diktat Satz für Satz";}
+  }
+  repeatBtn.addEventListener("click",()=>{if(mode==="dikt"){synth.cancel();speakCurrent();}});
+  nextBtn.addEventListener("click",()=>{if(mode==="dikt"){synth.cancel();advance();}});
+  stopBtn.addEventListener("click",stopEverything);
+
+  toggleText.addEventListener("click",()=>{
+    if(isHidden()){cover.classList.remove("on");ta.removeAttribute("readonly");toggleText.textContent="🙈 Text verstecken";if(mode==="dikt")stepNow.textContent="»"+segs[idx]+"«";}
+    else{cover.classList.add("on");ta.setAttribute("readonly","readonly");toggleText.textContent="👀 Text aufdecken";stepNow.textContent="";}
+  });
+
+  window.addEventListener("beforeunload",()=>{if(synth)synth.cancel();});
+})();
+</script>
