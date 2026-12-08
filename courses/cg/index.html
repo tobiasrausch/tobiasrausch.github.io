@@ -33,7 +33,12 @@
     <h3>Exercise 1: Variant Calling (due date 10th December 2026)</h3>
 
     The goal of this exercise is to create a simple variant calling workflow for human genomic sequencing data. The workflow should contain steps to align the FASTQ files to the human reference genome (<a href="https://github.com/lh3/bwa">bwa</a>), call variants (<a href="https://samtools.github.io/bcftools/howtos/variant-calling.html">bcftools</a>) and annotate all single-nucleotide variants with (<a href="https://www.ensembl.org/Tools/VEP">VEP</a>). For this excercise you can ignore all insertions and deletions, only single-nucleotide variants (SNVs) should be considered. The data has been subsampled to chr7 to speed-up all analysis. Once you have finished the exercise, please submit your answer using this <a href="https://docs.google.com/forms/d/e/1FAIpQLScWe3EjOV3ELqrcI2-BsgvypxssgsbUvVPxWPKYVl66touowg/viewform?usp=sharing&ouid=107866491445506675294">Google Form</a>.
-    
+
+    <h3>Exercise 2: Cancer Genomics Data Analysis (due date 17th December 2026)</h3>
+    In this exercise we want to analyze a cancer genomics sample, namely a paired tumor-normal sample pair.
+    You can download the FASTQ data for tumor (tu) and matched control (wt) as well as the chrX reference FASTA file <a href="https://gear-genomics.embl.de/data/.exercise/">here</a>.
+    The main objective of this exercise is to align the data to the provided reference genome, to sort and index the alignments and to generate a read-depth plot similar to the one presented in the lecture. Please note that I downsampled the dataset and I also just kept the data for a 20Mbp region of chromosome X because otherwise all analysis take a lot of time for a full human genome. Once you have generated the alignment in BAM format you can count reads in 10Kbp windows using one of the tools shown below and compute the log2 read-depth ratio for each window of the tumor genome against the control. You can then plot the log2 read-depth ratio values using R or python, for example. Once you have finished the exercise, please submit your answer using this <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhJscChnioEQ4qA3D-AjYZK-QwYU4uPehtU-nxljGGsgaB8A/viewform?usp=sharing&ouid=107866491445506675294">Google Form</a>.
+
     <ul>
       <li>Chromosome 7 human reference, <a href="https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr7.fa.gz">chr7</a></li>
       <li>FASTQ of read1, <a href="https://gear-genomics.embl.de/data/.slides/R1.fastq.gz">Read1</a></li>
