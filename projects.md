@@ -14,7 +14,7 @@ permalink: "/projects/"
 
 [![DOI:10.1101/gr.280120.124](https://zenodo.org/badge/DOI/10.1101/gr.280120.124.svg)](https://doi.org/10.1101/gr.280120.124)
 
-[Long-read sequencing](https://doi.org/10.1101/gr.280120.124): The impact of long-read sequencing on human population-scale genomics
+[Population-scale genomics](https://doi.org/10.1101/gr.280120.124): The impact of long-read sequencing on human population-scale genomics
 
 ---
 
