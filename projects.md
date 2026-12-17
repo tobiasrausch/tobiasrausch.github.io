@@ -12,13 +12,19 @@ permalink: "/projects/"
 
 ---
 
-[![DOI:10.1038/nature15394](https://zenodo.org/badge/DOI/10.1038/nature15394.svg)](https://doi.org/10.1038/nature15394)
+[![DOI:10.1101/gr.280120.124](https://zenodo.org/badge/DOI/10.1101/gr.280120.124.svg)](https://doi.org/10.1101/gr.280120.124)
 
-[1000 Genomes Phase 3](https://www.nature.com/articles/nature15394): A catalogue of human genetic structural variation.
+[Long-read sequencing](https://doi.org/10.1101/gr.280120.124): The impact of long-read sequencing on human population-scale genomics
 
 ---
 
 ## Cancer Genomics Publications
+
+[![DOI:10.1038/s41467-026-75399-6](https://zenodo.org/badge/DOI/10.1038/s41467-026-75399-6.svg)](https://doi.org/10.1038/s41467-026-75399-6)
+
+[Somatic L1 retrotransposition](https://doi.org/10.1038/s41467-026-75399-6): Multiomic profiling links L1 retrotransposition to genomic instability and ecDNA in bladder cancer
+
+---
 
 [![DOI:10.1016/j.xgen.2023.100281](https://zenodo.org/badge/DOI/10.1016/j.xgen.2023.100281.svg)](https://doi.org/10.1016/j.xgen.2023.100281)
 
@@ -32,17 +38,11 @@ permalink: "/projects/"
 
 ---
 
-[![DOI:10.3324/haematol.2015.129692](https://zenodo.org/badge/DOI/10.3324/haematol.2015.12969.svg)](https://doi.org/10.3324/haematol.2015.129692)
-
-[Relapses of T-cell acute lymphoblastic leukemia](http://www.haematologica.org/content/early/2015/08/17/haematol.2015.129692): Pediatric T-cell acute lymphoblastic leukemia evolves into relapse by clonal selection and acquisition of mutations.
-
----
-
 ## Web Applications for Molecular Biologists
 
-[![DOI:10.1186/s12864-020-6635-8](https://zenodo.org/badge/DOI/10.1186/s12864-020-6635-8.svg)](https://doi.org/10.1186/s12864-020-6635-8)
+[![DOI:10.1093/nar/gkag445](https://zenodo.org/badge/DOI/10.1093/nar/gkag445.svg)](https://doi.org/10.1093/nar/gkag445)
 
-[www.gear-genomics.com](https://www.gear-genomics.com/): Genome Analysis Server with interactive and efficient web applications for molecular biologists.
+[GEAR Genomics](https://www.gear-genomics.com/): A user-friendly, open-source web platform enabling interactive genomic analysis for molecular biologists
 
 ---
 
@@ -70,12 +70,4 @@ permalink: "/projects/"
 [![DOI:10.1016/j.xgen.2023.100281](https://zenodo.org/badge/DOI/10.1016/j.xgen.2023.100281.svg)](https://doi.org/10.1016/j.xgen.2023.100281)
 
 [Wally](https://github.com/tobiasrausch/wally/): Visualization of aligned sequencing reads and contigs.
-
----
-
-[![DOI:10.1093/bioinformatics/btz719](https://zenodo.org/badge/DOI/10.1093/bioinformatics/btz719.svg)](https://doi.org/10.1093/bioinformatics/btz719)
-
-[Visor](https://github.com/davidebolo1993/VISOR/): Variant simulator for short, long and linked reads
-
-
 
